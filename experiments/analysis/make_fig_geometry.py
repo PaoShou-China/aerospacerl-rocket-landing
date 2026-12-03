@@ -107,22 +107,22 @@ def make_fig_geometry():
     arr(t_start[0], t_start[1], t_end[0], t_end[1], C_CRIM, 1.35)
     p_end = t_start - 4.2 * np.array([np.sin(tvc_ang), np.cos(tvc_ang)])
     ax.plot([t_start[0], p_end[0]], [t_start[1], p_end[1]], color=C_DARK, lw=0.75, ls="--", zorder=2)
-    ax.text(t_end[0] + 1.2, t_end[1] - 2.4, r"$F_{\mathrm{TVC}}$ ($\delta_g$)",
+    ax.text(t_end[0] + 2.2, t_end[1] - 1.8, r"$F_{\mathrm{TVC}}$ ($\delta_g$)",
             fontsize=8.5, color=C_CRIM, ha="left")
 
     # Center of mass + gravity
     cm = to_w(0, 9.5)
     ax.plot(cm[0], cm[1], marker="o", ms=4.2, color=C_BLK, zorder=7)
     arr(cm[0], cm[1], cm[0], cm[1] - 6.8, C_BLK, 0.95)
-    ax.text(cm[0] - 0.9, cm[1] - 6.2, r"$m(t)g$", fontsize=8.5, color=C_BLK, ha="right")
+    ax.text(cm[0] - 3.8, cm[1] - 5.2, r"$m(t)g$", fontsize=8.5, color=C_BLK, ha="right", va="center")
 
     # Body axes from CM
     bz_tip = cm + 8.5 * bz_hat
     bx_tip = cm + 7.2 * bx_hat
     arr(cm[0], cm[1], bz_tip[0], bz_tip[1], C_NAVY, 1.05)
     arr(cm[0], cm[1], bx_tip[0], bx_tip[1], C_NAVY, 1.05)
-    ax.text(bz_tip[0] + 0.6, bz_tip[1] + 0.3, r"$z_b$", fontsize=8.8, color=C_NAVY)
-    ax.text(bx_tip[0] + 0.6, bx_tip[1] - 0.3, r"$x_b$", fontsize=8.8, color=C_NAVY)
+    ax.text(bz_tip[0] + 2.4, bz_tip[1] + 0.6, r"$z_b$", fontsize=8.8, color=C_NAVY, ha="left", va="center")
+    ax.text(bx_tip[0] + 0.9, bx_tip[1] - 0.3, r"$x_b$", fontsize=8.8, color=C_NAVY, ha="left", va="center")
 
     # CM callout
     ax.text(cm[0] + 6.8, cm[1] + 2.3, r"CM $z_{\mathrm{cm}}(m)$", fontsize=8.5, color=C_BLK, ha="left")
@@ -132,7 +132,7 @@ def make_fig_geometry():
     ax.plot([cm[0], cm[0]], [cm[1], cm[1] + 9.2], color=C_DARK, ls=":", lw=0.8)
     arc = Arc((cm[0], cm[1]), 11.5, 11.5, angle=0, theta1=75, theta2=90, color=C_BLK, lw=0.85)
     ax.add_patch(arc)
-    ax.text(cm[0] + 0.7, cm[1] + 7.5, r"$\vartheta$", fontsize=8.8, color=C_BLK)
+    ax.text(cm[0] + 1.15, cm[1] + 7.5, r"$\vartheta$", fontsize=8.8, color=C_BLK, ha="center")
 
     # Unmeasured wind velocity profile arrows
     for yw in (32.5, 26.0, 19.5):

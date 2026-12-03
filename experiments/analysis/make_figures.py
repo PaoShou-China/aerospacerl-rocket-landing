@@ -47,8 +47,8 @@ def make_fig1_framework():
     import math
 
     fig, ax = plt.subplots(figsize=(DOUBLE_COL_W, 2.85))
-    ax.set_xlim(0, 118)
-    ax.set_ylim(0, 48)
+    ax.set_xlim(0, 134.5)
+    ax.set_ylim(0, 50)
     ax.axis("off")
 
     C_ICE = "#EEF3F8"
@@ -70,57 +70,57 @@ def make_fig1_framework():
         ax.text(cx, cy, sym, fontsize=10.5, fontweight="bold", color=ec, ha="center", va="center", zorder=6)
 
     # Outer dashed controller enclosure
-    ax.add_patch(Rectangle((7.2, 6.6), 73.2, 39.6, facecolor=C_PANEL,
+    ax.add_patch(Rectangle((6.2, 6.6), 88.8, 41.6, facecolor=C_PANEL,
                            edgecolor=C_DARK, linewidth=0.85, linestyle="--", zorder=1))
-    ax.text(43.8, 45.2, "Proposed AeroGate Controller (40 Hz Online)", fontsize=9.5,
+    ax.text(50.6, 47.2, "Proposed AeroGate Controller (40 Hz Online)", fontsize=9.5,
             fontweight="bold", color=C_BLK, ha="center", va="top", zorder=2)
 
     # ---- 1. Top Branch: Nominal GNC Prior ----
-    ax.add_patch(Rectangle((9.0, 34.4), 34.0, 8.0, facecolor=C_BG,
-                           edgecolor=C_DARK, linewidth=0.95, zorder=3))
-    ax.text(26.0, 39.8, "Nominal GNC Prior", fontsize=9.0, fontweight="bold",
-            color=C_DARK, ha="center", va="center", zorder=4)
-    ax.text(26.0, 36.4, r"3-D ZEM/ZEV  $\pi_{\mathrm{GNC}}(o_t)$", fontsize=8.3,
-            color=C_DARK, ha="center", va="center", zorder=4)
+    ax.add_patch(Rectangle((8.0, 36.2), 43.0, 8.2, facecolor=C_BG,
+                           edgecolor=C_BLK, linewidth=0.95, zorder=3))
+    ax.text(29.5, 41.8, "Nominal GNC Prior", fontsize=9.0, fontweight="bold",
+            color=C_BLK, ha="center", va="center", zorder=4)
+    ax.text(29.5, 38.3, r"3-D ZEM/ZEV  $\pi_{\mathrm{GNC}}(o_t)$", fontsize=8.3,
+            color=C_BLK, ha="center", va="center", zorder=4)
 
     # ---- 2. Middle Branch (CORE 1): Causal History Encoder ----
-    ax.add_patch(Rectangle((9.0, 20.6), 34.0, 11.8, facecolor=C_ICE,
+    ax.add_patch(Rectangle((8.0, 21.4), 43.0, 13.0, facecolor=C_ICE,
                            edgecolor=C_NAVY, linewidth=1.45, zorder=3))
-    ax.add_patch(Rectangle((9.0, 29.5), 9.6, 2.9, facecolor=C_NAVY, edgecolor=C_NAVY, lw=0.5, zorder=4))
-    ax.text(13.8, 30.95, "CORE 1", fontsize=8.0, fontweight="bold", color=C_BG,
+    ax.add_patch(Rectangle((8.0, 31.3), 10.6, 3.1, facecolor=C_NAVY, edgecolor=C_NAVY, lw=0.5, zorder=4))
+    ax.text(13.3, 32.85, "CORE 1", fontsize=8.0, fontweight="bold", color=C_BG,
             ha="center", va="center", zorder=5)
-    ax.text(19.6, 30.95, "Causal History Encoder", fontsize=8.6, fontweight="bold",
+    ax.text(19.8, 32.85, "Causal History Encoder", fontsize=8.6, fontweight="bold",
             color=C_NAVY, ha="left", va="center", zorder=4)
-    for k, bx in enumerate([10.4, 12.6, 14.8, 17.0, 19.2]):
+    for k, bx in enumerate([10.4, 12.7, 15.0, 17.3, 19.6]):
         bh = 2.2 + 0.35 * k
         fc_b = C_NAVY if k == 4 else "#AFC6DF"
-        ax.add_patch(Rectangle((bx, 21.8), 1.6, bh, facecolor=fc_b, edgecolor=C_NAVY, lw=0.55, zorder=4))
-    ax.text(15.6, 27.4, r"$W_t=(o,a)_{t-H+1:t}$", fontsize=8.0, color=C_NAVY, ha="center", va="center", zorder=4)
-    arr(21.4, 24.0, 24.2, 24.0, col=C_NAVY, lw=0.95)
-    ax.text(33.4, 26.1, r"$E_\phi(W_t)\!\to\! z_t^{\mathrm{wind}}$", fontsize=8.4,
+        ax.add_patch(Rectangle((bx, 22.8), 1.6, bh, facecolor=fc_b, edgecolor=C_NAVY, lw=0.55, zorder=4))
+    ax.text(19.4, 29.0, r"$W_t=(o,a)_{t-H+1:t}$", fontsize=8.0, color=C_NAVY, ha="center", va="center", zorder=4)
+    arr(22.0, 25.0, 25.6, 25.0, col=C_NAVY, lw=0.95)
+    ax.text(38.2, 27.6, r"$E_\phi(W_t)\!\to\! z_t^{\mathrm{wind}}$", fontsize=8.4,
             fontweight="bold", color=C_NAVY, ha="center", va="center", zorder=4)
-    ax.text(33.4, 22.6, "Infers wind wrench", fontsize=8.0, color=C_DARK, ha="center", va="center", zorder=4)
+    ax.text(38.2, 23.8, "Infers wind wrench", fontsize=8.0, color=C_BLK, ha="center", va="center", zorder=4)
 
     # Residual Policy block
-    ax.add_patch(Rectangle((48.8, 21.6), 19.0, 9.8, facecolor=C_BG,
+    ax.add_patch(Rectangle((60.5, 22.6), 21.0, 10.6, facecolor=C_BG,
                            edgecolor=C_BLK, linewidth=1.0, zorder=3))
-    ax.text(58.3, 28.8, "Residual Policy", fontsize=9.0, fontweight="bold",
+    ax.text(71.0, 30.8, "Residual Policy", fontsize=9.0, fontweight="bold",
             color=C_BLK, ha="center", va="center", zorder=4)
-    ax.text(58.3, 25.4, r"$\pi_\theta(o_t, z_t^{\mathrm{wind}})$", fontsize=8.5,
-            color=C_DARK, ha="center", va="center", zorder=4)
-    ax.text(58.3, 22.8, "(zero-init output)", fontsize=8.0, color=C_DARK, ha="center", va="center", zorder=4)
+    ax.text(71.0, 27.5, r"$\pi_\theta(o_t, z_t^{\mathrm{wind}})$", fontsize=8.5,
+            color=C_BLK, ha="center", va="center", zorder=4)
+    ax.text(71.0, 24.5, "(zero-init output)", fontsize=8.0, color=C_BLK, ha="center", va="center", zorder=4)
 
     # ---- 3. Bottom Branch (CORE 2): Phase-Adaptive Gate ----
-    ax.add_patch(Rectangle((9.0, 8.0), 34.0, 10.8, facecolor=C_TEAL_BG,
+    ax.add_patch(Rectangle((8.0, 8.0), 43.0, 11.6, facecolor=C_TEAL_BG,
                            edgecolor=C_TEAL, linewidth=1.45, zorder=3))
-    ax.add_patch(Rectangle((9.0, 15.9), 9.6, 2.9, facecolor=C_TEAL, edgecolor=C_TEAL, lw=0.5, zorder=4))
-    ax.text(13.8, 17.35, "CORE 2", fontsize=8.0, fontweight="bold", color=C_BG,
+    ax.add_patch(Rectangle((8.0, 16.5), 10.6, 3.1, facecolor=C_TEAL, edgecolor=C_TEAL, lw=0.5, zorder=4))
+    ax.text(13.3, 18.05, "CORE 2", fontsize=8.0, fontweight="bold", color=C_BG,
             ha="center", va="center", zorder=5)
-    ax.text(19.6, 17.35, "Phase-Adaptive Gate", fontsize=8.6, fontweight="bold",
+    ax.text(19.8, 18.05, "Phase-Adaptive Gate", fontsize=8.6, fontweight="bold",
             color=C_TEAL, ha="left", va="center", zorder=4)
-    gx0, gy0, gw, gh = 10.6, 10.6, 12.2, 4.4
-    ax.plot([gx0, gx0 + gw], [gy0, gy0], color=C_BLK, lw=0.7, zorder=4)
-    ax.plot([gx0, gx0], [gy0, gy0 + gh], color=C_BLK, lw=0.7, zorder=4)
+    gx0, gy0, gw, gh = 10.4, 11.4, 13.6, 4.2
+    ax.plot([gx0, gx0 + gw], [gy0, gy0], color=C_BLK, lw=0.75, zorder=4)
+    ax.plot([gx0, gx0], [gy0, gy0 + gh], color=C_BLK, lw=0.75, zorder=4)
     hs = np.linspace(0, 1, 40)
     sig_h = 1.0 / (1.0 + np.exp(-(hs - 0.42) / 0.12))
     sig_t = 1.0 / (1.0 + np.exp(-(hs - 0.08) / 0.025))
@@ -128,26 +128,26 @@ def make_fig1_framework():
     y_gim = gy0 + gh * (0.78 - 0.28 * sig_h) * sig_t
     ax.plot(gx0 + gw * hs, y_fin, color=C_NAVY, lw=1.2, zorder=5)
     ax.plot(gx0 + gw * hs, y_gim, color=C_TEAL, ls="--", lw=1.2, zorder=5)
-    ax.text(gx0 + gw * 0.5, gy0 - 0.5, r"Alt. $h$ (pad$\to$0)", fontsize=8.0, color=C_DARK, ha="center", va="top", zorder=5)
-    ax.text(33.2, 13.8, r"$\Lambda(h_t, c_{\mathrm{pad},t})$", fontsize=8.5,
+    ax.text(gx0 + gw * 0.5, gy0 - 0.7, r"Alt. $h$", fontsize=8.0, color=C_BLK, ha="center", va="top", zorder=5)
+    ax.text(37.6, 14.2, r"$\Lambda(h_t, c_{\mathrm{pad},t})$", fontsize=8.5,
             fontweight="bold", color=C_TEAL, ha="center", va="center", zorder=4)
-    ax.text(33.2, 10.4, r"Taper aloft; $\Lambda\!\equiv\!0$ on pad", fontsize=8.0,
-            color=C_DARK, ha="center", va="center", zorder=4)
+    ax.text(37.6, 10.5, r"Taper; $\Lambda\!\equiv\!0$ on pad", fontsize=8.0,
+            color=C_BLK, ha="center", va="center", zorder=4)
 
     # Multiplier & Summing Junction
-    node(75.0, 26.5, 2.3, r"$\odot$", ec=C_TEAL, fc=C_TEAL_BG)
-    node(75.0, 38.4, 2.3, r"$+$", ec=C_BLK, fc=C_BG)
+    node(89.5, 27.9, 2.4, r"$\odot$", ec=C_TEAL, fc=C_TEAL_BG)
+    node(89.5, 40.3, 2.4, r"$+$", ec=C_BLK, fc=C_BG)
 
     # ---- 4. Right Side: 6-DoF Rocket Booster Plant Schematic ----
-    px, py, pw, ph = 85.2, 8.0, 30.0, 38.2
+    px, py, pw, ph = 100.0, 8.0, 32.0, 40.2
     ax.add_patch(Rectangle((px, py), pw, ph, facecolor=C_BG,
                            edgecolor=C_BLK, linewidth=1.05, zorder=3))
-    ax.text(px + pw / 2, py + ph - 1.4, "6-DoF Booster Plant", fontsize=9.0,
+    ax.text(px + pw / 2, py + ph - 1.3, "6-DoF Booster Plant", fontsize=9.0,
             fontweight="bold", color=C_BLK, ha="center", va="top", zorder=4)
-    ax.text(px + pw / 2, py + ph - 4.4, "Aero–propulsive & contact", fontsize=8.0,
-            color=C_DARK, ha="center", va="top", zorder=4)
+    ax.text(px + pw / 2, py + ph - 4.7, "Aero–propulsive & contact", fontsize=8.0,
+            color=C_BLK, ha="center", va="top", zorder=4)
 
-    cx_r, cy_r = 103.0, 24.8
+    cx_r, cy_r = 120.2, 25.0
     th_r = math.radians(-10.0)
     c_r, s_r = math.cos(th_r), math.sin(th_r)
     def rot_pt(dx, dy):
@@ -166,42 +166,42 @@ def make_fig1_framework():
                 color=C_BLK, lw=1.1, zorder=5)
     plume = [rot_pt(-0.85, -7.2), rot_pt(0.85, -7.2), rot_pt(0.25, -11.0), rot_pt(-0.25, -11.0)]
     ax.add_patch(Polygon(plume, closed=True, facecolor=C_AMBER, edgecolor=C_CRIM, lw=0.65, alpha=0.85, zorder=4))
-    ax.add_patch(Rectangle((92.6, 11.2), 19.6, 1.5, facecolor=C_GRID, edgecolor=C_BLK, lw=0.85, zorder=5))
-    ax.text(102.4, 9.6, "Pad (2 s hold)", fontsize=8.0, fontweight="bold", color=C_BLK, ha="center", va="center", zorder=5)
+    ax.add_patch(Rectangle((109.6, 11.4), 19.6, 1.5, facecolor=C_GRID, edgecolor=C_BLK, lw=0.85, zorder=5))
+    ax.text(119.4, 9.7, "Pad (2 s hold)", fontsize=8.0, fontweight="bold", color=C_BLK, ha="center", va="center", zorder=5)
 
-    for wy, wl in [(32.2, 7.4), (28.4, 8.8), (24.6, 7.6), (20.8, 5.6)]:
-        arr(86.4, wy, 86.4 + wl, wy, col=C_CRIM, lw=1.1)
-    ax.text(91.4, 36.4, "Unmeasured\nWind Shear", fontsize=8.0, fontweight="bold",
+    for wy, wl in [(32.2, 7.6), (28.4, 9.0), (24.6, 7.8), (20.8, 5.8)]:
+        arr(102.2, wy, 102.2 + wl, wy, col=C_CRIM, lw=1.1)
+    ax.text(108.6, 37.2, "Unmeasured\nWind Shear", fontsize=8.0, fontweight="bold",
             color=C_CRIM, ha="center", va="center", zorder=6)
-    ax.text(110.2, 31.4, "Grid\nfins", fontsize=8.0, color=C_NAVY, ha="center", va="center", zorder=6)
-    ax.text(110.4, 17.5, "TVC", fontsize=8.0, fontweight="bold", color=C_CRIM, ha="center", va="center", zorder=6)
+    ax.text(127.6, 31.8, "Grid\nfins", fontsize=8.0, color=C_NAVY, ha="center", va="center", zorder=6)
+    ax.text(127.8, 17.5, "TVC", fontsize=8.0, fontweight="bold", color=C_CRIM, ha="center", va="center", zorder=6)
 
     # ---- 5. Signal Flow Arrows ----
-    arr(43.0, 38.4, 72.6, 38.4)
-    ax.text(57.8, 39.3, r"Nominal prior $a_t^{\mathrm{GNC}}$", fontsize=8.4, color=C_DARK, ha="center", va="bottom")
+    arr(51.0, 40.3, 87.0, 40.3)
+    ax.text(69.0, 41.3, r"Nominal prior $a_t^{\mathrm{GNC}}$", fontsize=8.4, color=C_BLK, ha="center", va="bottom")
 
-    arr(43.0, 26.5, 48.7, 26.5, col=C_NAVY, lw=1.1)
-    ax.text(45.8, 27.6, r"$z_t^{\mathrm{wind}}$", fontsize=8.4, fontweight="bold", color=C_NAVY, ha="center", va="bottom")
+    arr(51.0, 27.9, 60.4, 27.9, col=C_NAVY, lw=1.1)
+    ax.text(55.7, 29.1, r"$z_t^{\mathrm{wind}}$", fontsize=8.4, fontweight="bold", color=C_NAVY, ha="center", va="bottom")
 
-    arr(67.8, 26.5, 72.6, 26.5)
-    ax.text(70.2, 27.6, r"$u_t$", fontsize=8.5, color=C_BLK, ha="center", va="bottom")
+    arr(81.5, 27.9, 87.0, 27.9)
+    ax.text(84.2, 29.1, r"$u_t$", fontsize=8.5, color=C_BLK, ha="center", va="bottom")
 
-    ortho([(43.0, 13.4), (75.0, 13.4), (75.0, 24.1)], col=C_TEAL, lw=1.2)
-    ax.text(59.0, 14.3, r"Adaptive authority $\Lambda_t$", fontsize=8.4,
+    ortho([(51.0, 13.8), (89.5, 13.8), (89.5, 25.4)], col=C_TEAL, lw=1.2)
+    ax.text(70.2, 14.8, r"Adaptive authority $\Lambda_t$", fontsize=8.4,
             fontweight="bold", color=C_TEAL, ha="center", va="bottom")
 
-    arr(75.0, 28.9, 75.0, 36.0, col=C_TEAL, lw=1.1)
-    ax.text(76.2, 32.4, r"$\Delta a_t$", fontsize=8.5, fontweight="bold", color=C_TEAL, ha="left", va="center")
+    arr(89.5, 30.4, 89.5, 37.8, col=C_TEAL, lw=1.1)
+    ax.text(90.8, 34.1, r"$\Delta a_t$", fontsize=8.5, fontweight="bold", color=C_TEAL, ha="left", va="center")
 
-    arr(77.4, 38.4, 85.1, 38.4, lw=1.2)
-    ax.text(81.2, 39.4, r"$a_t$", fontsize=9.0, fontweight="bold", color=C_BLK, ha="center", va="bottom")
+    arr(92.0, 40.3, 99.9, 40.3, lw=1.2)
+    ax.text(96.0, 41.4, r"$a_t$", fontsize=9.0, fontweight="bold", color=C_BLK, ha="center", va="bottom")
 
-    ortho([(115.2, 24.0), (116.8, 24.0), (116.8, 2.4), (3.4, 2.4), (3.4, 38.4), (8.9, 38.4)], ls="--", lw=1.0)
-    ax.plot(3.4, 26.5, marker="o", ms=2.8, color=C_BLK, zorder=6)
-    ax.plot(3.4, 13.4, marker="o", ms=2.8, color=C_BLK, zorder=6)
-    arr(3.4, 26.5, 8.9, 26.5, ls="--", lw=1.0)
-    arr(3.4, 13.4, 8.9, 13.4, ls="--", lw=1.0)
-    ax.text(60.0, 3.2, r"Noisy 30-D inertial & actuator feedback $(o_t, a_{t-1})$ — zero wind sensor",
+    ortho([(132.0, 24.5), (133.5, 24.5), (133.5, 2.2), (2.6, 2.2), (2.6, 40.3), (7.9, 40.3)], ls="--", lw=1.0)
+    ax.plot(2.6, 27.9, marker="o", ms=2.8, color=C_BLK, zorder=6)
+    ax.plot(2.6, 13.8, marker="o", ms=2.8, color=C_BLK, zorder=6)
+    arr(2.6, 27.9, 7.9, 27.9, ls="--", lw=1.0)
+    arr(2.6, 13.8, 7.9, 13.8, ls="--", lw=1.0)
+    ax.text(68.0, 3.0, r"Noisy 30-D inertial & actuator feedback $(o_t, a_{t-1})$ — zero wind sensor",
             fontsize=8.5, color=C_BLK, ha="center", va="bottom")
 
     out = FIG_DIR / "fig1_framework.pdf"

@@ -24,6 +24,7 @@ from taes_style import (
     SINGLE_COL_W,
     DOUBLE_COL_W,
     save_fig,
+    draw_raincloud,
 )
 
 apply_taes_style()
@@ -168,28 +169,44 @@ def make_fig5():
     t_zem = load_json("zem_zev_v1_tuned_e2_kxmr_test.traj.json")
     t_pdg = load_json("convex_pdg_e2_kxmr_test.traj.json")
 
-    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE_COL_W, 2.25))
+    fig, axes = plt.subplots(
+        1, 3, figsize=(DOUBLE_COL_W, 2.35), gridspec_kw={"width_ratios": [1.25, 1.0, 1.0]}
+    )
 
-    # (a) Empirical CDF of terminal miss distance (N=128)
+    # (a) Raincloud of terminal miss distance (N=128)
     ax = axes[0]
-    for name, d, key in [
-        ("AeroGate (Ours)", ag, "proposed"),
-        ("DOB-ZEM/ZEV", dob, "rl_prior"),
-        ("3-D ZEM/ZEV", zem, "classical"),
-        ("Convex-PDG", pdg, "secondary"),
-    ]:
-        st = METHOD_STYLES[key]
-        xy = np.sort(np.array(d["per_ep_xy"]))
-        cdf = 100.0 * np.arange(1, len(xy) + 1) / len(xy)
-        ax.plot(xy, cdf, color=st["color"], ls=st["linestyle"], lw=st["linewidth"], zorder=st["zorder"], label=name)
-    ax.axvline(17.5, color=C_CON, lw=1.1, ls="--")
-    ax.text(18.2, 56, "17.5 m\nleg-safe", fontsize=8.0, color=C_CON)
-    ax.set_xlim(0, 38)
-    ax.set_ylim(0, 102)
-    ax.set_xlabel(r"Terminal Miss $\|p_{xy}\|$ (m)")
-    ax.set_ylabel("Cumulative Episodes (%)")
-    ax.set_title(r"(a) Miss-Distance CDF ($N{=}128$)")
-    ax.legend(loc="lower right", fontsize=8.0, borderpad=0.3, handlelength=1.6, labelspacing=0.22)
+    rc_data = [
+        np.array(ag["per_ep_xy"]),
+        np.array(dob["per_ep_xy"]),
+        np.array(zem["per_ep_xy"]),
+        np.array(pdg["per_ep_xy"]),
+    ]
+    rc_labels = ["AeroGate", "DOB", "ZEM/ZEV", "PDG"]
+    rc_colors = [C_AERO, C_DOB, C_ZEM, C_PDG]
+    draw_raincloud(
+        ax,
+        rc_data,
+        rc_labels,
+        rc_colors,
+        vertical=True,
+        width=0.62,
+        seed=42,
+        scatter_size=7.0,
+        scatter_alpha=0.40,
+        violin_alpha=0.28,
+    )
+    ax.axhline(26.0, color=C_CON, lw=1.15, ls="--", zorder=6)
+    ax.text(
+        -0.48, 27.6, r"Pad $26\,$m", fontsize=8.0, color=C_CON, ha="left", va="bottom", zorder=7,
+        bbox=dict(boxstyle="square,pad=0.08", facecolor=C_BG, edgecolor="none", alpha=0.85),
+    )
+    ax.axhline(17.5, color=C_TGT, lw=0.95, ls=":", zorder=6)
+    ax.set_ylim(0, 50)
+    ax.tick_params(axis="x", labelsize=8.0)
+    ax.set_ylabel(r"Terminal Miss $\|p_{xy}\|$ (m)")
+    ax.set_title(r"(a) Miss-Dist. Raincloud ($N{=}128$)")
+    ax.grid(True, axis="y")
+    ax.grid(False, axis="x")
 
     # (b) Per-episode miss distance vs. peak crosswind
     ax = axes[1]
