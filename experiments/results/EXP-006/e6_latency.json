@@ -1,0 +1,32 @@
+{
+  "PAR-HWE (H=16, adaptive)": {
+    "params": 104799,
+    "cpu": {
+      "mean_ms": 0.8824,
+      "p95_ms": 1.2071,
+      "p99_ms": 1.5377,
+      "budget_40hz_ms": 25.0
+    },
+    "cuda": {
+      "mean_ms": 1.1996,
+      "p95_ms": 1.9298,
+      "p99_ms": 2.3182,
+      "budget_40hz_ms": 25.0
+    }
+  },
+  "residual_ppo (H=1, fixed)": {
+    "params": 82703,
+    "cpu": {
+      "mean_ms": 0.1568,
+      "p95_ms": 0.2567,
+      "p99_ms": 0.3575,
+      "budget_40hz_ms": 25.0
+    },
+    "cuda": {
+      "mean_ms": 0.4685,
+      "p95_ms": 0.7532,
+      "p99_ms": 1.2912,
+      "budget_40hz_ms": 25.0
+    }
+  }
+}

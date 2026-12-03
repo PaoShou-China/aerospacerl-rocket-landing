@@ -1,0 +1,75 @@
+{
+  "project_id": "TAES-RL-ROCKET-WIND",
+  "experiment_id": "EXP-002",
+  "run_id": "S11-ppo_scratch",
+  "evidence_type": "Test",
+  "status": "Completed",
+  "failure_reason": null,
+  "start_time": "2026-12-01T17:26:54.113179+00:00",
+  "end_time": "2026-12-01T17:52:09.507045+00:00",
+  "protocol_version": "1.0",
+  "benchmark_repo": "https://github.com/PaoShou-China/aerospace-rl-benchmark",
+  "benchmark_commit": "165388cbb51d6339e2d4b8523c56257a37332375",
+  "research_commit": "local-dev",
+  "config_path": "experiments/results/RL_CAMPAIGN_S11/runs/ppo_scratch_s11/config.json",
+  "config_sha256": "585f0d54e9ba5f0b7ecd8771e7db0c3140412edf71e69517bd81d60c10b3a082",
+  "algorithm": "PPO",
+  "method_variant": "ppo_scratch",
+  "hyperparameters": {
+    "project_id": "TAES-RL-ROCKET-WIND",
+    "experiment_id": "EXP-002",
+    "run_id": "S11-ppo_scratch",
+    "method": "ppo_scratch",
+    "preset": {
+      "history_len": 1,
+      "include_act": false,
+      "gate_mode": "fixed",
+      "fixed_rho": 1.0,
+      "use_gnc": false,
+      "bc_pretrain": false,
+      "encoder_type": "cnn"
+    },
+    "seed": 11,
+    "num_envs": 256,
+    "updates": 150,
+    "steps_per_env": 100,
+    "train_wind": "kxmr-train",
+    "train_dryden": 0.3,
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "lam": 0.97,
+    "clip_param": 0.2,
+    "entropy_coef": 0.005,
+    "epochs": 5,
+    "minibatches": 4,
+    "bc_transitions": 0
+  },
+  "training_seeds": [
+    11
+  ],
+  "evaluation_seeds": [
+    101,
+    202
+  ],
+  "hardware": {
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "ram_gb": 16.0
+  },
+  "software": {
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.10.20",
+    "framework": "PyTorch 2.11.0+cu128 / Genesis 1.4.4"
+  },
+  "cost": {
+    "training_transitions": 3840000,
+    "wall_clock_seconds": 1515.39
+  },
+  "artifacts": {
+    "checkpoint_path": "experiments/results/RL_CAMPAIGN_S11/runs/ppo_scratch_s11/checkpoint/checkpoint.pt",
+    "checkpoint_sha256": "b9cb037ba9487aba41da8d8984d8587c72f6cf7915770007ff6df0095347914e",
+    "raw_data_path": "experiments/results/RL_CAMPAIGN_S11/runs/ppo_scratch_s11/learning_curve.csv",
+    "metrics_path": "experiments/results/RL_CAMPAIGN_S11/runs/ppo_scratch_s11/metrics.json",
+    "log_path": null
+  }
+}

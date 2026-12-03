@@ -1,0 +1,29 @@
+{
+  "project_id": "TAES-RL-ROCKET-WIND",
+  "experiment_id": "EXP-002",
+  "run_id": "S11-gru_residual_ppo",
+  "method": "gru_residual_ppo",
+  "preset": {
+    "history_len": 16,
+    "include_act": true,
+    "gate_mode": "fixed",
+    "fixed_rho": 0.25,
+    "use_gnc": true,
+    "bc_pretrain": false,
+    "encoder_type": "gru"
+  },
+  "seed": 11,
+  "num_envs": 256,
+  "updates": 150,
+  "steps_per_env": 100,
+  "train_wind": "kxmr-train",
+  "train_dryden": 0.3,
+  "lr": 0.0003,
+  "gamma": 0.995,
+  "lam": 0.97,
+  "clip_param": 0.2,
+  "entropy_coef": 0.005,
+  "epochs": 5,
+  "minibatches": 4,
+  "bc_transitions": 0
+}

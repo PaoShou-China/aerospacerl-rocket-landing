@@ -1,0 +1,75 @@
+{
+  "project_id": "TAES-RL-ROCKET-WIND",
+  "experiment_id": "EXP-002",
+  "run_id": "S11-par_hwe",
+  "evidence_type": "Test",
+  "status": "Completed",
+  "failure_reason": null,
+  "start_time": "2026-12-01T14:56:49.169791+00:00",
+  "end_time": "2026-12-01T15:24:06.715342+00:00",
+  "protocol_version": "1.0",
+  "benchmark_repo": "https://github.com/PaoShou-China/aerospace-rl-benchmark",
+  "benchmark_commit": "165388cbb51d6339e2d4b8523c56257a37332375",
+  "research_commit": "local-dev",
+  "config_path": "experiments/results/RL_CAMPAIGN_S11/runs/par_hwe_s11/config.json",
+  "config_sha256": "9551868e248ea01c32f722c82188ec48424261fd7aa9dab513f4a9c79e6e50c5",
+  "algorithm": "PPO",
+  "method_variant": "par_hwe",
+  "hyperparameters": {
+    "project_id": "TAES-RL-ROCKET-WIND",
+    "experiment_id": "EXP-002",
+    "run_id": "S11-par_hwe",
+    "method": "par_hwe",
+    "preset": {
+      "history_len": 16,
+      "include_act": true,
+      "gate_mode": "adaptive",
+      "fixed_rho": 0.25,
+      "use_gnc": true,
+      "bc_pretrain": false,
+      "encoder_type": "cnn"
+    },
+    "seed": 11,
+    "num_envs": 256,
+    "updates": 150,
+    "steps_per_env": 100,
+    "train_wind": "kxmr-train",
+    "train_dryden": 0.3,
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "lam": 0.97,
+    "clip_param": 0.2,
+    "entropy_coef": 0.005,
+    "epochs": 5,
+    "minibatches": 4,
+    "bc_transitions": 0
+  },
+  "training_seeds": [
+    11
+  ],
+  "evaluation_seeds": [
+    101,
+    202
+  ],
+  "hardware": {
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "ram_gb": 16.0
+  },
+  "software": {
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.10.20",
+    "framework": "PyTorch 2.11.0+cu128 / Genesis 1.4.4"
+  },
+  "cost": {
+    "training_transitions": 3840000,
+    "wall_clock_seconds": 1637.55
+  },
+  "artifacts": {
+    "checkpoint_path": "experiments/results/RL_CAMPAIGN_S11/runs/par_hwe_s11/checkpoint/checkpoint.pt",
+    "checkpoint_sha256": "f4cc36b548d9bded8af606f764689840d5e3cb188da649b8ab12ba500cf7fb44",
+    "raw_data_path": "experiments/results/RL_CAMPAIGN_S11/runs/par_hwe_s11/learning_curve.csv",
+    "metrics_path": "experiments/results/RL_CAMPAIGN_S11/runs/par_hwe_s11/metrics.json",
+    "log_path": null
+  }
+}

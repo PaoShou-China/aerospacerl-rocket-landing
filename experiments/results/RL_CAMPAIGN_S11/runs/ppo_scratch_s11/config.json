@@ -1,0 +1,29 @@
+{
+  "project_id": "TAES-RL-ROCKET-WIND",
+  "experiment_id": "EXP-002",
+  "run_id": "S11-ppo_scratch",
+  "method": "ppo_scratch",
+  "preset": {
+    "history_len": 1,
+    "include_act": false,
+    "gate_mode": "fixed",
+    "fixed_rho": 1.0,
+    "use_gnc": false,
+    "bc_pretrain": false,
+    "encoder_type": "cnn"
+  },
+  "seed": 11,
+  "num_envs": 256,
+  "updates": 150,
+  "steps_per_env": 100,
+  "train_wind": "kxmr-train",
+  "train_dryden": 0.3,
+  "lr": 0.0003,
+  "gamma": 0.995,
+  "lam": 0.97,
+  "clip_param": 0.2,
+  "entropy_coef": 0.005,
+  "epochs": 5,
+  "minibatches": 4,
+  "bc_transitions": 0
+}
