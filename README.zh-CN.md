@@ -24,7 +24,7 @@
 
 本仓库包含基于 [AerospaceRL](https://github.com/PaoShou-China/aerospace-rl-benchmark) 开展的 **不可观测真实风切变（KXMR 探空）与三维湍流（CPER 风塔）下的可回收火箭垂直着陆控制** 实验代码、训练/评测脚本与实验结果。
 
-- **作者单位：** 陈东和、龚钰轩、程林（通信作者）、龚胜平、吴迪 — 北京航空航天大学宇航学院。
+- **作者单位：** 陈东和、龚钰轩、程林（通信作者）、龚胜平、武迪 — 北京航空航天大学宇航学院。
 - **上游基准平台：** [PaoShou-China/aerospace-rl-benchmark](https://github.com/PaoShou-China/aerospace-rl-benchmark)（任务 ID：`rocket`）。所有实验严格遵守原始基准动力学、观测/动作接口与成功判据，不做私自修改。
 
 ## 快速开始
